@@ -20,6 +20,9 @@
     },
     "./generateKeyRedis": {
       "import": "./utils/generate-redis-key.js"
+    },
+    "./error": {
+      "import": "./errors/unauthorize-exception.js"
     }
   },
   "author": "alliano",
