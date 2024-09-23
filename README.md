@@ -16,3 +16,10 @@ REDIS_DATABASE=0
 const app = express();
 app.use(authorizationSdk())
 ```
+
+# Generate Redis Key
+Pada SDK ini juga menyediakan fungsi unutuk melakukan generate Key redis berdasarkan JWT token
+caara menggunakanya cukup sederhana
+``` js
+
+```
