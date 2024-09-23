@@ -1,0 +1,34 @@
+{
+  "name": "authorization-sdk",
+  "version": "1.0.0",
+  "description": "authorization sdk untuk applikasi adameds",
+  "main": "auth.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/adamedsbe/adameds-sdk/authorization-sdk.git"
+  },
+  "keywords": [
+    "auth-sdk"
+  ],
+  "exports": {
+    "/auth": {
+      "import": "./auth.js"
+    },
+    "/generateKeyRedis": {
+      "import": "./utils/generate-redis-key.js"
+    }
+  },
+  "author": "alliano",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/adamedsbe/adameds-sdk/authorization-sdk/issues"
+  },
+  "homepage": "https://gitlab.com/adamedsbe/adameds-sdk/authorization-sdk#readme",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2",
+    "redis": "^4.7.0"
+  }
+}
