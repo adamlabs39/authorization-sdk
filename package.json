@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "authorization sdk untuk applikasi adameds",
   "main": "auth.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -14,10 +15,10 @@
     "auth-sdk"
   ],
   "exports": {
-    "/auth": {
+    "./auth": {
       "import": "./auth.js"
     },
-    "/generateKeyRedis": {
+    "./generateKeyRedis": {
       "import": "./utils/generate-redis-key.js"
     }
   },

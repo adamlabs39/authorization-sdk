@@ -23,3 +23,7 @@ caara menggunakanya cukup sederhana
 ``` js
 
 ```
+
+# Dependencies
+- Redis
+- jsonwebtoken
