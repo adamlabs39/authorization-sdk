@@ -1,4 +1,4 @@
-export default class UnauthorizeException extends Error {
+export default class AuthorizationSdkException extends Error {
     constructor(message) {
       super(message);
       this.message = message;

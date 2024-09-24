@@ -1,5 +1,5 @@
 import redisClient from "./configs/redis-configuraton.js";
-import UnauthorizeException from "./errors/unauthorize-exception.js";
+import AuthorizationSdkException from "./exceptions/authorization-sdk-exception.js";
 import generateRedisKeyByJwtToken from "./utils/generate-redis-key.js";
 import JwtUtils from "./utils/jwt-utils.js";
 
@@ -9,7 +9,7 @@ export default async function authorizationSdk (request, response, nextFunction)
     const ignoreUrl = ["/v1/login", "/v1/register"]; // url yang 
     if (ignoreUrl.includes(request.originalUrl)) nextFunction();
     const BEARER_TOKEN = request.get("Authorization");
-    if (!BEARER_TOKEN) throw new UnauthorizeException({message: "Authentikasi gagal", errors: [{type: "Authorization required", message: "silakan login terlebih dahulu"}]});
+    if (!BEARER_TOKEN) throw new AuthorizationSdkException({message: "Authentikasi gagal", errors: [{type: "Authorization required", message: "silakan login terlebih dahulu"}]});
     const token = BEARER_TOKEN.substring(7);
     const author = await JwtUtils.veryfy(token);
     request.author = author;
