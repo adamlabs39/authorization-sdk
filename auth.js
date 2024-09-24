@@ -5,6 +5,7 @@ import JwtUtils from "./utils/jwt-utils.js";
 
 export default async function authorizationSdk (request, response, nextFunction) {
   try {
+    if(!redisClient.isOpen) await redisClient.connect();
     const ignoreUrl = ["/v1/login", "/v1/register"]; // url yang 
     if (ignoreUrl.includes(request.originalUrl)) nextFunction();
     const BEARER_TOKEN = request.get("Authorization");

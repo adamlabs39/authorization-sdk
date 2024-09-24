@@ -15,5 +15,4 @@ const redisClient = createClient({
     port: REDIS_PORT,
   },
 });
-
 export default redisClient;
