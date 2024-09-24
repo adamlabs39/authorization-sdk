@@ -23,6 +23,9 @@
     },
     "./error": {
       "import": "./errors/unauthorize-exception.js"
+    },
+    "./sdkException":{
+      "import": "./exceptions/authorization-sdk-exception.js"
     }
   },
   "author": "alliano",
