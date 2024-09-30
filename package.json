@@ -21,6 +21,9 @@
     "./generateKeyRedis": {
       "import": "./utils/generate-redis-key.js"
     },
+    "./jwt-utils": {
+      "import": "./utils/jwt-utils.js"
+    },
     "./error": {
       "import": "./errors/unauthorize-exception.js"
     },

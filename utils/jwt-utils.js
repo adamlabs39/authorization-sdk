@@ -16,6 +16,6 @@ export default class JwtUtils {
     return await fs.readFile(`${process.cwd()}/private.key`, 'utf-8');
   }
   static async #getPublicKey() {
-    return await fs.readFile(`${process.cwd()}//public.key`, 'utf-8');
+    return await fs.readFile(`${process.cwd()}/public.key`, 'utf-8');
   }
 }
