@@ -13,7 +13,7 @@ export default function authorizationSdk(ignoreUrl){
   return async function(request, response, nextFunction) {
     try {
       if(!redisClient.isOpen) await redisClient.connect();
-      if (ignoreUrl.includes(request.originalUrl)) nextFunction();
+      if(ignoreUrl) if(ignoreUrl.includes(request.originalUrl)) nextFunction();
       const BEARER_TOKEN = request.get("Authorization");
       if (!BEARER_TOKEN) throw new AuthorizationSdkException({message: "Authentikasi gagal", errors: [{type: "Authorization required", message: "silakan login terlebih dahulu"}]});
       const token = BEARER_TOKEN.substring(7);
