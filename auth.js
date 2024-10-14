@@ -19,7 +19,6 @@ export default function authorizationSdk(ignoreUrl){
       const token = BEARER_TOKEN.substring(7);
       const author = await JwtUtils.veryfy(token);
       request.author = author;
-      request.body.faskesUuid = author.faskesUuid;
       const user = await redisClient.exists(`token-${generateRedisKeyByJwtToken(token)}`);
       if(user == 0) throw new AuthorizationSdkException({message: "Authentikasi gagal", errors: [{type: "Invalid token", message: "Token tidak valid atau telah kadaluarsa"}]});
         else nextFunction();
