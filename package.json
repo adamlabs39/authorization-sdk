@@ -1,5 +1,5 @@
 {
-  "name": "authorization-sdk",
+  "name": "@adameds/authorization-sdk",
   "version": "1.0.0",
   "description": "authorization sdk untuk applikasi adameds",
   "main": "auth.js",
@@ -40,5 +40,8 @@
   "dependencies": {
     "jsonwebtoken": "^9.0.2",
     "redis": "^4.7.0"
+  },
+  "publishConfig": {
+    "registry": "https://gitlab.com/api/v4/projects/61914800/packages/npm"
   }
 }
