@@ -42,6 +42,8 @@
     "redis": "^4.7.0"
   },
   "publishConfig": {
-    "registry": "https://gitlab.com/api/v4/projects/61914800/packages/npm"
+    "access": "restricted",
+    "registry": "https://gitlab.com/api/v4/projects/61914800/packages/npm/",
+    "tag": "latest"
   }
 }

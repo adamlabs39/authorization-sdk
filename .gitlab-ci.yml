@@ -1,0 +1,10 @@
+stages:
+  - publish
+publish-package:
+  image: node:22.10.0-alpine3.20
+  stage: publish
+  before_script:
+    - echo "@adameds/authorization-sdk:registry=https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/packages/npm/" >> .npmrc
+    - echo "//gitlab.com/api/v4/projects/$CI_PROJECT_ID/packages/npm/:_authToken=$AUTH_TOKEN"
+  script:
+    - npm publish
