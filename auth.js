@@ -3,25 +3,44 @@ import AuthorizationSdkException from "./exceptions/authorization-sdk-exception.
 import generateRedisKeyByJwtToken from "./utils/generate-redis-key.js";
 import JwtUtils from "./utils/jwt-utils.js";
 
-
 /**
- * list url that doest not need to authentication
+ * list url that doest not need to authenticate
  * @param { array } ignoreUrl
  * @returns express middleware
  */
-export default function authorizationSdk(ignoreUrl){
-  return async function(request, response, nextFunction) {
+export default function authorizationSdk(ignoreUrl) {
+  return async function (request, response, nextFunction) {
     try {
-      if(!redisClient.isOpen) await redisClient.connect();
-      if(ignoreUrl) if(ignoreUrl.includes(request.originalUrl)) nextFunction();
-      const BEARER_TOKEN = request.get("Authorization");
-      if (!BEARER_TOKEN) throw new AuthorizationSdkException({message: "Authentikasi gagal", errors: [{type: "Authorization required", message: "silakan login terlebih dahulu"}]});
+      if (!redisClient.isOpen) await redisClient.connect();
+      if (ignoreUrl) if (ignoreUrl.includes(request.originalUrl)) nextFunction();
+      const BEARER_TOKEN = request.headers["Authorization"];
+      if (!BEARER_TOKEN)
+        throw new AuthorizationSdkException({
+          message: "Authentikasi gagal",
+          errors: [
+            {
+              type: "Authorization required",
+              message: "silakan login terlebih dahulu",
+            },
+          ],
+        });
       const token = BEARER_TOKEN.substring(7);
       const author = await JwtUtils.veryfy(token);
       request.author = author;
       const user = await redisClient.exists(`token-${generateRedisKeyByJwtToken(token)}`);
-      if(user == 0) throw new AuthorizationSdkException({message: "Authentikasi gagal", errors: [{type: "Invalid token", message: "Token tidak valid atau telah kadaluarsa"}]});
-        else nextFunction();
+      if (user == 0) {
+        throw new AuthorizationSdkException({
+          message: "Authentikasi gagal",
+          errors: [
+            {
+              type: "invalid token",
+              message: "Token tidak valid atau kadaluarsa",
+            },
+          ],
+        });
+      } else {
+        nextFunction();
+      }
     } catch (error) {
       nextFunction(error);
     }
