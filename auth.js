@@ -13,7 +13,7 @@ export default function authorizationSdk(ignoreUrl) {
     try {
       if (!redisClient.isOpen) await redisClient.connect();
       if (ignoreUrl) if (ignoreUrl.includes(request.originalUrl)) nextFunction();
-      const BEARER_TOKEN = request.header["Authorization"];
+      const BEARER_TOKEN = request.get("Authorization");
       if (!BEARER_TOKEN)
         throw new AuthorizationSdkException({
           message: "Authentikasi gagal",

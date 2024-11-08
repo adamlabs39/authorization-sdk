@@ -1,6 +1,6 @@
 {
   "name": "@adameds/authorization-sdk",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "authorization sdk untuk applikasi adameds",
   "main": "auth.js",
   "type": "module",
