@@ -1,7 +1,7 @@
 import redisClient from "./configs/redis-configuraton.js";
 import AuthorizationSdkException from "./exceptions/authorization-sdk-exception.js";
 import generateRedisKeyByJwtToken from "./utils/generate-redis-key.js";
-import JwtUtils from "./utils/jwt-utils.js";
+import { JwtUtils } from "./utils/jwt-utils.js";
 
 /**
  * list url that doest not need to authenticate
@@ -29,7 +29,7 @@ export default function authorizationSdk(ignoreUrl) {
               ],
             });
           const token = BEARER_TOKEN.substring(7);
-          const author = await JwtUtils.veryfy(token);
+          const author = JwtUtils.veryfy(token);
           request.author = author;
           const user = await redisClient.exists(`token-${generateRedisKeyByJwtToken(token)}`);
           if (user == 0) {
