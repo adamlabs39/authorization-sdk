@@ -1,6 +1,6 @@
 {
   "name": "@adameds/authorization-sdk",
-  "version": "1.0.5",
+  "version": "1.0.0",
   "description": "authorization sdk untuk applikasi adameds",
   "main": "auth.js",
   "type": "module",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/adamedsbe/adameds-sdk/authorization-sdk.git"
+    "url": "git+https://github.com/adamlabs39/authorization-sdk.git"
   },
   "keywords": [
     "auth-sdk"

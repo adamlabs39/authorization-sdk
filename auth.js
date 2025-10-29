@@ -1,5 +1,4 @@
 import redisClient from "./configs/redis-configuraton.js";
-import AuthorizationSdkException from "./exceptions/authorization-sdk-exception.js";
 import generateRedisKeyByJwtToken from "./utils/generate-redis-key.js";
 import { JwtUtils } from "./utils/jwt-utils.js";
 
@@ -9,6 +8,11 @@ import { JwtUtils } from "./utils/jwt-utils.js";
  * @returns express middleware
  */
 export default function authorizationSdk(ignoreUrl) {
+  /**
+   * @param { import("express").Request } request
+   * @param { import("express").Response } response
+   * @param { import("express").NextFunction } nextFunction
+   */
   return async function (request, response, nextFunction) {
     try {
       if (!redisClient.isOpen) await redisClient.connect();
@@ -19,7 +23,7 @@ export default function authorizationSdk(ignoreUrl) {
         else {
           const BEARER_TOKEN = request.get("Authorization");
           if (!BEARER_TOKEN)
-            throw new AuthorizationSdkException({
+            return response.status(401).json({
               message: "Authentikasi gagal",
               errors: [
                 {
@@ -33,7 +37,7 @@ export default function authorizationSdk(ignoreUrl) {
           request.author = author;
           const user = await redisClient.exists(`token-${generateRedisKeyByJwtToken(token)}`);
           if (user == 0) {
-            throw new AuthorizationSdkException({
+            return response.status(401).json({
               message: "Authentikasi gagal",
               errors: [
                 {
